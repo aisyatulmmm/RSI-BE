@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Posting reels baru RSI Gunungkidul" />
+    <title>Reels Admin RSI Gunungkidul</title>
+    <link rel="icon" href="./logoRSI.png?v=4" type="image/png" sizes="512x512" />
+    <link rel="shortcut icon" href="./logoRSI.png?v=4" type="image/png" />
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body class="dashboard-body">
+    <div class="dashboard-page article-page reels-page">
+      <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+          <a class="dashboard-brand" href="./dashboard.html" aria-label="RSI Gunungkidul">
+            <span class="dashboard-brand-lockup">
+              <img src="./logo-rsi.jpeg" alt="RSI Gunungkidul" />
+            </span>
+          </a>
+
+          <nav class="dashboard-nav" aria-label="Navigasi utama">
+            <a class="dashboard-nav-link" href="./dashboard.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zM4 16h2v2H4zm4 0h12v2H8z" />
+              </svg>
+              <span>Dashboard</span>
+            </a>
+            <a class="dashboard-nav-link" href="./dokter.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8v-2a7 7 0 0 1 14 0v2H5Zm13-9h2v2h-2zm1-3h2v2h-2zm-1-3h2v2h-2z" />
+              </svg>
+              <span>Dokter</span>
+            </a>
+            <a class="dashboard-nav-link" href="./jadwalDokter.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2Zm11 6H6v12h12V8ZM8 10h3v3H8zm5 0h3v3h-3zm-5 5h3v3H8zm5 0h3v3h-3z" />
+              </svg>
+              <span>Jadwal Dokter</span>
+            </a>
+            <a class="dashboard-nav-link" href="./artikel.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 3h12a2 2 0 0 1 2 2v1h-2V5H5v14h9v2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm4 5h7v2H9zm0 4h7v2H9zm0 4h5v2H9zm12.7-5.3 1.4 1.4-6.8 6.8-3.3.8.8-3.3 6.8-6.8Z" />
+              </svg>
+              <span>Artikel</span>
+            </a>
+            <a class="dashboard-nav-link is-active" href="./reels.html" aria-current="page">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 3h16a2 2 0 0 1 2 2v2H2V5a2 2 0 0 1 2-2Zm-2 6h20v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9Zm8 2v6l5-3-5-3ZM7 3l2 4h3l-2-4zm7 0 2 4h3l-2-4z" />
+              </svg>
+              <span>Reels</span>
+            </a>
+            <a class="dashboard-nav-link" href="./promo.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v16H4l-3-8 3-8Zm5 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
+              </svg>
+              <span>Promo</span>
+            </a>
+          </nav>
+
+          <div class="dashboard-account">
+            <a class="dashboard-user" href="#akun">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9v-2a7 7 0 0 1 14 0v2H5Z" />
+              </svg>
+              <span>Username</span>
+            </a>
+            <a class="dashboard-logout" href="./login.html" aria-label="Keluar">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-9v-2h9V6h-9V4Zm1.6 4.6L13 7.2l5 4.8-5 4.8-1.4-1.4 2.6-2.6H3v-2h11.2l-2.6-2.2Z" />
+              </svg>
+            </a>
+          </div>
+        </aside>
+
+        <main class="dashboard-content article-create-content">
+          <h1>Posting Reels Baru</h1>
+          <section class="reels-create-card" aria-label="Formulir reels baru">
+            <form class="reels-create-form" novalidate>
+              <label class="reels-create-field" for="reel-title">
+                <span>Judul</span>
+                <input id="reel-title" name="title" type="text" required />
+              </label>
+              <label class="reels-create-field" for="reel-video">
+                <span>Video</span>
+                <span class="reel-file-control">
+                  <input class="sr-only" id="reel-video" name="video" type="file" accept="video/mp4,video/webm" aria-describedby="reel-video-help" required />
+                  <span class="reel-file-button" aria-hidden="true">Choose File</span>
+                  <span class="reel-file-name" id="reel-video-name" aria-live="polite"></span>
+                </span>
+                <span class="sr-only" id="reel-video-help">Format MP4 atau WebM, maksimal 16 MB.</span>
+              </label>
+              <button class="article-save-button" type="submit">Simpan</button>
+              <p class="article-save-message" id="reel-save-message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="./api.js"></script>
+    <script>
+      const reelForm = document.querySelector(".reels-create-form");
+      const titleInput = document.querySelector("#reel-title");
+      const videoInput = document.querySelector("#reel-video");
+      const videoName = document.querySelector("#reel-video-name");
+      const saveButton = document.querySelector(".reels-create-form button[type='submit']");
+      const saveMessage = document.querySelector("#reel-save-message");
+      const maxVideoBytes = 16 * 1024 * 1024;
+
+      videoInput.addEventListener("change", () => {
+        const file = videoInput.files[0];
+        videoName.textContent = file ? file.name : "Belum ada file dipilih";
+        videoInput.removeAttribute("aria-invalid");
+        saveMessage.textContent = "";
+      });
+
+      titleInput.addEventListener("input", () => {
+        titleInput.removeAttribute("aria-invalid");
+        saveMessage.textContent = "";
+      });
+
+      function readVideo(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.addEventListener("load", () => {
+            if (typeof reader.result !== "string") {
+              reject(new Error("File video tidak dapat dibaca."));
+              return;
+            }
+            resolve(reader.result);
+          });
+          reader.addEventListener("error", () => reject(new Error("File video tidak dapat dibaca.")));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      reelForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const title = titleInput.value.trim();
+        const video = videoInput.files[0];
+        if (!title) {
+          titleInput.setAttribute("aria-invalid", "true");
+          saveMessage.textContent = "Judul reels wajib diisi.";
+          titleInput.focus();
+          return;
+        }
+        if (!video) {
+          videoInput.setAttribute("aria-invalid", "true");
+          saveMessage.textContent = "Pilih file video terlebih dahulu.";
+          videoInput.focus();
+          return;
+        }
+        if (!["video/mp4", "video/webm"].includes(video.type)) {
+          videoInput.setAttribute("aria-invalid", "true");
+          saveMessage.textContent = "Video harus berformat MP4 atau WebM.";
+          videoInput.focus();
+          return;
+        }
+        if (video.size === 0 || video.size > maxVideoBytes) {
+          videoInput.setAttribute("aria-invalid", "true");
+          saveMessage.textContent = "Ukuran video harus lebih dari 0 dan maksimal 16 MB.";
+          videoInput.focus();
+          return;
+        }
+
+        saveButton.disabled = true;
+        saveMessage.textContent = "Menyimpan reels...";
+        try {
+          const videoData = await readVideo(video);
+          await window.rsiApi.ready;
+          await window.rsiApi.createReel({ title, video: videoData });
+          reelForm.reset();
+          videoName.textContent = "";
+          saveMessage.textContent = "Reels berhasil disimpan ke database.";
+        } catch (error) {
+          console.error("Reels gagal disimpan ke database.", error);
+          saveMessage.textContent = error.message;
+        } finally {
+          saveButton.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pengaturan jadwal dokter RSI Gunungkidul" />
+    <title>Jadwal Dokter Admin RSI Gunungkidul</title>
+    <link rel="icon" href="./logoRSI.png?v=4" type="image/png" sizes="512x512" />
+    <link rel="shortcut icon" href="./logoRSI.png?v=4" type="image/png" />
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body class="dashboard-body">
+    <div class="dashboard-page">
+      <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+          <a class="dashboard-brand" href="./dashboard.html" aria-label="RSI Gunungkidul">
+            <span class="dashboard-brand-lockup">
+              <img src="./logo-rsi.jpeg" alt="RSI Gunungkidul" />
+            </span>
+          </a>
+
+          <nav class="dashboard-nav" aria-label="Navigasi utama">
+            <a class="dashboard-nav-link" href="./dashboard.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zM4 16h2v2H4zm4 0h12v2H8z" />
+              </svg>
+              <span>Dashboard</span>
+            </a>
+            <a class="dashboard-nav-link" href="./dokter.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8v-2a7 7 0 0 1 14 0v2H5Zm13-9h2v2h-2zm1-3h2v2h-2zm-1-3h2v2h-2z" />
+              </svg>
+              <span>Dokter</span>
+            </a>
+            <a class="dashboard-nav-link is-active" href="./jadwalDokter.html" aria-current="page">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2Zm11 6H6v12h12V8ZM8 10h3v3H8zm5 0h3v3h-3zm-5 5h3v3H8zm5 0h3v3h-3z" />
+              </svg>
+              <span>Jadwal Dokter</span>
+            </a>
+            <a class="dashboard-nav-link" href="./artikel.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 3h12a2 2 0 0 1 2 2v1h-2V5H5v14h9v2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm4 5h7v2H9zm0 4h7v2H9zm0 4h5v2H9zm12.7-5.3 1.4 1.4-6.8 6.8-3.3.8.8-3.3 6.8-6.8Z" />
+              </svg>
+              <span>Artikel</span>
+            </a>
+            <a class="dashboard-nav-link" href="./reels.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 3h16a2 2 0 0 1 2 2v2H2V5a2 2 0 0 1 2-2Zm-2 6h20v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9Zm8 2v6l5-3-5-3ZM7 3l2 4h3l-2-4zm7 0 2 4h3l-2-4z" />
+              </svg>
+              <span>Reels</span>
+            </a>
+            <a class="dashboard-nav-link" href="./promo.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v16H4l-3-8 3-8Zm5 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
+              </svg>
+              <span>Promo</span>
+            </a>
+          </nav>
+
+          <div class="dashboard-account">
+            <a class="dashboard-user" href="#akun">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9v-2a7 7 0 0 1 14 0v2H5Z" />
+              </svg>
+              <span>Username</span>
+            </a>
+            <a class="dashboard-logout" href="./login.html" aria-label="Keluar">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-9v-2h9V6h-9V4Zm1.6 4.6L13 7.2l5 4.8-5 4.8-1.4-1.4 2.6-2.6H3v-2h11.2l-2.6-2.2Z" />
+              </svg>
+            </a>
+          </div>
+        </aside>
+
+        <main class="dashboard-content schedule-admin-content">
+          <h1>Jadwal Dokter</h1>
+          <div class="schedule-admin-layout">
+            <section class="schedule-doctor-panel" aria-label="Pilih dokter">
+              <label class="doctor-search schedule-doctor-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.8" cy="10.8" r="6.3"></circle>
+                  <path d="m15.5 15.5 5 5"></path>
+                </svg>
+                <span class="sr-only">Cari dokter</span>
+                <input id="schedule-doctor-search" type="search" placeholder="Cari dokter..." />
+              </label>
+
+              <div class="schedule-doctor-list" id="schedule-doctor-list">
+                <p class="schedule-doctor-empty" id="schedule-doctor-empty" hidden>Dokter tidak ditemukan.</p>
+              </div>
+            </section>
+
+            <div class="schedule-doctor-detail">
+              <section class="schedule-selected-doctor" aria-label="Dokter terpilih">
+                <span class="schedule-selected-avatar" id="selected-doctor-avatar" aria-hidden="true">Z</span>
+                <span class="schedule-selected-copy">
+                  <strong id="selected-doctor-name">dr. Zulbahri</strong>
+                  <small id="selected-doctor-specialty">Spesialis Bedah</small>
+                </span>
+              </section>
+
+              <form class="schedule-editor-card" id="schedule-form">
+                <h2>Jadwal Dokter</h2>
+                <div class="schedule-days" id="schedule-days"></div>
+                <div class="schedule-editor-footer">
+                  <p class="schedule-save-message" id="schedule-save-message" role="status" aria-live="polite"></p>
+                  <button class="schedule-save-button" type="submit">Simpan</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="./api.js"></script>
+    <script>
+      const dayNames = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
+      let doctorOptions = [];
+      const doctorList = document.querySelector("#schedule-doctor-list");
+      const doctorSearch = document.querySelector("#schedule-doctor-search");
+      const doctorEmpty = document.querySelector("#schedule-doctor-empty");
+      const scheduleDays = document.querySelector("#schedule-days");
+      const scheduleForm = document.querySelector("#schedule-form");
+      const saveMessage = document.querySelector("#schedule-save-message");
+      const selectedDoctorName = document.querySelector("#selected-doctor-name");
+      const selectedDoctorSpecialty = document.querySelector("#selected-doctor-specialty");
+      const selectedDoctorAvatar = document.querySelector("#selected-doctor-avatar");
+      const doctorSchedules = new Map();
+      const doctorPhotos = new Map();
+      let selectedDoctor = null;
+
+      function applyDoctorPhoto(element, doctorId, fallback) {
+        const photo = doctorPhotos.get(doctorId);
+        element.style.backgroundImage = photo ? `url("${photo}")` : "";
+        element.textContent = photo ? "" : fallback;
+      }
+
+      function addOrUpdateDoctorOption(doctor) {
+        const existingOption = doctorOptions.find((option) => option.dataset.id === doctor.id);
+        const option = existingOption || document.createElement("button");
+        const name = doctor.name.trim();
+        const initials = name.replace(/^dr\.\s*/i, "").charAt(0).toLocaleUpperCase("id") || "D";
+        const specialty = `Spesialis ${doctor.specialty}`;
+
+        option.type = "button";
+        option.className = `schedule-doctor-option${selectedDoctor === option ? " is-selected" : ""}`;
+        option.dataset.id = doctor.id;
+        option.dataset.name = name;
+        option.dataset.specialty = specialty;
+        option.dataset.initials = initials;
+        doctorPhotos.set(doctor.id, doctor.photo);
+        doctorSchedules.set(doctor.id, doctor.schedule);
+
+        const avatar = option.querySelector(".schedule-doctor-avatar") || document.createElement("span");
+        avatar.className = "schedule-doctor-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        applyDoctorPhoto(avatar, doctor.id, initials);
+
+        const copy = option.querySelector(".schedule-doctor-copy") || document.createElement("span");
+        copy.className = "schedule-doctor-copy";
+        let doctorName = copy.querySelector("strong");
+        if (!doctorName) {
+          doctorName = document.createElement("strong");
+          copy.append(doctorName);
+        }
+        doctorName.textContent = name;
+
+        let doctorSpecialty = copy.querySelector("small");
+        if (!doctorSpecialty) {
+          doctorSpecialty = document.createElement("small");
+          copy.append(doctorSpecialty);
+        }
+        doctorSpecialty.textContent = specialty;
+        option.replaceChildren(avatar, copy);
+
+        if (!existingOption) {
+          doctorList.insertBefore(option, doctorEmpty);
+          doctorOptions.push(option);
+        } else if (selectedDoctor === option) {
+          selectedDoctorName.textContent = name;
+          selectedDoctorSpecialty.textContent = specialty;
+          selectedDoctorAvatar.textContent = initials;
+          applyDoctorPhoto(selectedDoctorAvatar, doctor.id, initials);
+        }
+      }
+
+      async function loadDoctors() {
+        await window.rsiApi.ready;
+        const doctors = await window.rsiApi.getDoctors();
+        doctorOptions = [];
+        doctorPhotos.clear();
+        doctorSchedules.clear();
+        doctorList.querySelectorAll(".schedule-doctor-option").forEach((option) => option.remove());
+        doctors.forEach(addOrUpdateDoctorOption);
+        if (doctorOptions.length === 0) {
+          doctorEmpty.textContent = "Belum ada data dokter.";
+          doctorEmpty.hidden = false;
+          return;
+        }
+
+        selectedDoctor = doctorOptions[0];
+        selectedDoctor.classList.add("is-selected");
+        selectedDoctorName.textContent = selectedDoctor.dataset.name;
+        selectedDoctorSpecialty.textContent = selectedDoctor.dataset.specialty;
+        applyDoctorPhoto(selectedDoctorAvatar, selectedDoctor.dataset.id, selectedDoctor.dataset.initials);
+        renderSchedule();
+      }
+
+      window.rsiApi.ready
+        .then(loadDoctors)
+        .catch((error) => {
+          console.error("Dokter dan jadwal gagal dimuat dari database.", error);
+          doctorEmpty.textContent = error.message;
+          doctorEmpty.hidden = false;
+          saveMessage.textContent = error.message;
+        });
+
+      function createTimeInput(value, day, dayIndex, sessionIndex, timeField) {
+        const input = document.createElement("input");
+        input.className = "schedule-time";
+        input.type = "text";
+        input.inputMode = "numeric";
+        input.maxLength = 5;
+        input.pattern = "([01][0-9]|2[0-3]):[0-5][0-9]";
+        input.title = "Gunakan format 24 jam, contoh 08:30.";
+        input.placeholder = "HH:MM";
+        input.required = true;
+        input.value = value;
+        input.dataset.dayIndex = String(dayIndex);
+        input.dataset.sessionIndex = String(sessionIndex);
+        input.dataset.timeField = timeField;
+        input.setAttribute(
+          "aria-label",
+          `Jam ${timeField === "start" ? "mulai" : "selesai"} ${day}, sesi ${sessionIndex + 1}`,
+        );
+        input.addEventListener("input", () => {
+          const digits = input.value.replace(/\D/g, "").slice(0, 4);
+          input.value = digits.length > 2 ? `${digits.slice(0, 2)}:${digits.slice(2)}` : digits;
+        });
+        return input;
+      }
+
+      function renderSchedule() {
+        scheduleDays.replaceChildren();
+        const days = doctorSchedules.get(selectedDoctor.dataset.id);
+
+        days.forEach((day, dayIndex) => {
+          const row = document.createElement("div");
+          row.className = "schedule-day-row";
+          row.dataset.dayIndex = String(dayIndex);
+
+          const heading = document.createElement("div");
+          heading.className = "schedule-day-heading";
+          const toggle = document.createElement("button");
+          toggle.className = "schedule-switch";
+          toggle.type = "button";
+          toggle.setAttribute("aria-label", `${day.sessions.length ? "Nonaktifkan" : "Aktifkan"} jadwal ${day.day}`);
+          toggle.setAttribute("aria-pressed", String(day.sessions.length > 0));
+          const knob = document.createElement("span");
+          knob.setAttribute("aria-hidden", "true");
+          toggle.append(knob);
+          const dayLabel = document.createElement("strong");
+          dayLabel.textContent = day.day;
+          heading.append(toggle, dayLabel);
+
+          const controls = document.createElement("div");
+          controls.className = "schedule-day-controls";
+          if (day.sessions.length === 0) {
+            const inactive = document.createElement("span");
+            inactive.className = "schedule-not-practicing";
+            inactive.textContent = "Tidak Praktik";
+            controls.append(inactive);
+          } else {
+            day.sessions.forEach((session, sessionIndex) => {
+              const sessionRow = document.createElement("div");
+              sessionRow.className = "schedule-session";
+              const start = createTimeInput(session.start, day.day, dayIndex, sessionIndex, "start");
+              const separator = document.createElement("span");
+              separator.textContent = "-";
+              const end = createTimeInput(session.end, day.day, dayIndex, sessionIndex, "end");
+              sessionRow.append(start, separator, end);
+
+              if (sessionIndex > 0) {
+                const removeSession = document.createElement("button");
+                removeSession.className = "schedule-remove-session";
+                removeSession.type = "button";
+                removeSession.dataset.sessionIndex = String(sessionIndex);
+                removeSession.setAttribute("aria-label", `Hapus sesi ${sessionIndex + 1} ${day.day}`);
+                removeSession.textContent = "×";
+                sessionRow.append(removeSession);
+              }
+              controls.append(sessionRow);
+            });
+
+            const addSession = document.createElement("button");
+            addSession.className = "schedule-add-session";
+            addSession.type = "button";
+            addSession.textContent = "+ Tambah Sesi";
+            controls.append(addSession);
+          }
+
+          row.append(heading, controls);
+          scheduleDays.append(row);
+        });
+      }
+
+      function selectDoctor(doctor) {
+        selectedDoctor.classList.remove("is-selected");
+        selectedDoctor = doctor;
+        selectedDoctor.classList.add("is-selected");
+        selectedDoctorName.textContent = doctor.querySelector("strong").textContent;
+        selectedDoctorSpecialty.textContent = doctor.dataset.specialty;
+        applyDoctorPhoto(selectedDoctorAvatar, doctor.dataset.id, doctor.dataset.initials);
+        saveMessage.textContent = "";
+        renderSchedule();
+      }
+
+      doctorSearch.addEventListener("input", () => {
+        const query = doctorSearch.value.trim().toLocaleLowerCase("id");
+        let visibleCount = 0;
+        doctorOptions.forEach((doctor) => {
+          const matches = doctor.textContent.toLocaleLowerCase("id").includes(query);
+          doctor.hidden = !matches;
+          if (matches) visibleCount += 1;
+        });
+        doctorEmpty.hidden = visibleCount > 0;
+      });
+
+      document.querySelector("#schedule-doctor-list").addEventListener("click", (event) => {
+        const doctor = event.target.closest(".schedule-doctor-option");
+        if (doctor) selectDoctor(doctor);
+      });
+
+      scheduleDays.addEventListener("click", (event) => {
+        const row = event.target.closest(".schedule-day-row");
+        if (!row) return;
+        const day = doctorSchedules.get(selectedDoctor.dataset.id)[Number(row.dataset.dayIndex)];
+
+        if (event.target.closest(".schedule-switch")) {
+          day.sessions = day.sessions.length ? [] : [{ start: "", end: "" }];
+          renderSchedule();
+          return;
+        }
+
+        if (event.target.closest(".schedule-add-session")) {
+          day.sessions.push({ start: "", end: "" });
+          renderSchedule();
+          const lastIndex = day.sessions.length - 1;
+          scheduleDays
+            .querySelector(`[data-day-index="${row.dataset.dayIndex}"][data-session-index="${lastIndex}"][data-time-field="start"]`)
+            .focus();
+          return;
+        }
+
+        const removeButton = event.target.closest(".schedule-remove-session");
+        if (removeButton) {
+          day.sessions.splice(Number(removeButton.dataset.sessionIndex), 1);
+          renderSchedule();
+        }
+      });
+
+      scheduleDays.addEventListener("input", (event) => {
+        const input = event.target.closest(".schedule-time");
+        if (!input) return;
+        const day = doctorSchedules.get(selectedDoctor.dataset.id)[Number(input.dataset.dayIndex)];
+        const session = day.sessions[Number(input.dataset.sessionIndex)];
+        session[input.dataset.timeField] = input.value;
+      });
+
+      scheduleForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const submitButton = scheduleForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        saveMessage.textContent = "Menyimpan jadwal...";
+        try {
+          await window.rsiApi.ready;
+          const result = await window.rsiApi.saveSchedule(
+            selectedDoctor.dataset.id,
+            doctorSchedules.get(selectedDoctor.dataset.id),
+          );
+          doctorSchedules.set(selectedDoctor.dataset.id, result.schedule);
+          saveMessage.textContent = `Jadwal ${selectedDoctorName.textContent} berhasil disimpan ke database.`;
+        } catch (error) {
+          console.error("Jadwal dokter gagal disimpan ke database.", error);
+          saveMessage.textContent = error.message;
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html> 

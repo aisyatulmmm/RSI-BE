@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dashboard admin Rumah Sakit Islam Gunungkidul" />
+    <title>Dashboard Admin RSI Gunungkidul</title>
+    <link rel="icon" href="./logoRSI.png?v=4" type="image/png" sizes="512x512" />
+    <link rel="shortcut icon" href="./logoRSI.png?v=4" type="image/png" />
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body class="dashboard-body">
+    <div class="dashboard-page">
+      <div class="dashboard-layout">
+        <aside class="dashboard-sidebar">
+          <a class="dashboard-brand" href="./dashboard.html" aria-label="RSI Gunungkidul">
+            <span class="dashboard-brand-lockup">
+              <img src="./logo-rsi.jpeg" alt="RSI Gunungkidul" />
+            </span>
+          </a>
+
+          <nav class="dashboard-nav" aria-label="Navigasi utama">
+            <a class="dashboard-nav-link is-active" href="./dashboard.html" aria-current="page">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zM4 16h2v2H4zm4 0h12v2H8z" />
+              </svg>
+              <span>Dashboard</span>
+            </a>
+            <a class="dashboard-nav-link" href="./dokter.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8v-2a7 7 0 0 1 14 0v2H5Zm13-9h2v2h-2zm1-3h2v2h-2zm-1-3h2v2h-2z" />
+              </svg>
+              <span>Dokter</span>
+            </a>
+            <a class="dashboard-nav-link" href="./jadwalDokter.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2Zm11 6H6v12h12V8ZM8 10h3v3H8zm5 0h3v3h-3zm-5 5h3v3H8zm5 0h3v3h-3z" />
+              </svg>
+              <span>Jadwal Dokter</span>
+            </a>
+            <a class="dashboard-nav-link" href="./artikel.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 3h12a2 2 0 0 1 2 2v1h-2V5H5v14h9v2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm4 5h7v2H9zm0 4h7v2H9zm0 4h5v2H9zm12.7-5.3 1.4 1.4-6.8 6.8-3.3.8.8-3.3 6.8-6.8Z" />
+              </svg>
+              <span>Artikel</span>
+            </a>
+            <a class="dashboard-nav-link" href="./reels.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 3h16a2 2 0 0 1 2 2v2H2V5a2 2 0 0 1 2-2Zm-2 6h20v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9Zm8 2v6l5-3-5-3ZM7 3l2 4h3l-2-4zm7 0 2 4h3l-2-4z" />
+              </svg>
+              <span>Reels</span>
+            </a>
+            <a class="dashboard-nav-link" href="./promo.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v16H4l-3-8 3-8Zm5 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z" />
+              </svg>
+              <span>Promo</span>
+            </a>
+          </nav>
+
+          <div class="dashboard-account">
+            <a class="dashboard-user" href="#akun">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9v-2a7 7 0 0 1 14 0v2H5Z" />
+              </svg>
+              <span>Username</span>
+            </a>
+            <a class="dashboard-logout" href="./login.html" aria-label="Keluar">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-9v-2h9V6h-9V4Zm1.6 4.6L13 7.2l5 4.8-5 4.8-1.4-1.4 2.6-2.6H3v-2h11.2l-2.6-2.2Z" />
+              </svg>
+            </a>
+          </div>
+        </aside>
+
+        <main class="dashboard-content">
+          <section class="dashboard-stats" aria-label="Ringkasan">
+            <article class="dashboard-stat">
+              <p>Jumlah Dokter</p>
+              <strong id="dashboard-doctors-count">—</strong>
+            </article>
+            <article class="dashboard-stat">
+              <p>Artikel Terunggah</p>
+              <strong id="dashboard-articles-count">—</strong>
+            </article>
+            <article class="dashboard-stat">
+              <p>Reels Terunggah</p>
+              <strong id="dashboard-reels-count">—</strong>
+            </article>
+            <article class="dashboard-stat">
+              <p>Promo Terunggah</p>
+              <strong id="dashboard-promos-count">—</strong>
+            </article>
+          </section>
+
+          <div class="dashboard-overview">
+            <section class="schedule-card" id="jadwal" aria-labelledby="schedule-title">
+              <h2 id="schedule-title">Jadwal Dokter Hari Ini</h2>
+              <ul class="schedule-list" id="dashboard-schedule-list" aria-live="polite">
+              </ul>
+            </section>
+
+            <section class="calendar-card" aria-labelledby="calendar-title">
+              <h2 id="calendar-title">Kalender</h2>
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>Senin</span><span>Selasa</span><span>Rabu</span><span>Kamis</span><span>Jumat</span><span>Sabtu</span><span>Minggu</span>
+              </div>
+              <div class="calendar-days" id="calendar-days"></div>
+            </section>
+          </div>
+
+          <section class="dashboard-articles-card" id="artikel" aria-labelledby="dashboard-articles-title">
+            <div class="dashboard-articles-heading">
+              <h2 id="dashboard-articles-title">Artikel Terbaru</h2>
+              <a href="./artikel.html">Tulis Artikel</a>
+            </div>
+            <ul class="dashboard-article-list" id="dashboard-article-list" aria-live="polite">
+              <li class="dashboard-article-empty">Belum ada artikel.</li>
+            </ul>
+          </section>
+
+          <section class="dashboard-articles-card" id="reels" aria-labelledby="dashboard-reels-title">
+            <div class="dashboard-articles-heading">
+              <h2 id="dashboard-reels-title">Reels Terbaru</h2>
+              <a href="./reels.html">Posting Reels</a>
+            </div>
+            <ul class="dashboard-reel-list" id="dashboard-reel-list" aria-live="polite">
+              <li class="dashboard-article-empty">Belum ada reels.</li>
+            </ul>
+          </section>
+
+          <section class="dashboard-articles-card" id="promo" aria-labelledby="dashboard-promos-title">
+            <div class="dashboard-articles-heading">
+              <h2 id="dashboard-promos-title">Promo Terbaru</h2>
+              <a href="./promo.html">Unggah Promo</a>
+            </div>
+            <ul class="dashboard-promo-list" id="dashboard-promo-list" aria-live="polite">
+              <li class="dashboard-article-empty">Belum ada promo.</li>
+            </ul>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="./api.js"></script>
+    <script>
+      const currentDate = new Date();
+      const currentYear = currentDate.getFullYear();
+      const currentMonth = currentDate.getMonth();
+      const calendarTitle = document.querySelector("#calendar-title");
+      const calendarDays = document.querySelector("#calendar-days");
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const firstWeekday = (new Date(currentYear, currentMonth, 1).getDay() + 6) % 7;
+
+      calendarTitle.textContent = new Intl.DateTimeFormat("id-ID", {
+        month: "long",
+        year: "numeric",
+      }).format(currentDate);
+
+      for (let cellIndex = 0; cellIndex < 42; cellIndex += 1) {
+        const day = cellIndex - firstWeekday + 1;
+        if (day < 1 || day > daysInMonth) {
+          const emptyCell = document.createElement("span");
+          emptyCell.setAttribute("aria-hidden", "true");
+          calendarDays.append(emptyCell);
+          continue;
+        }
+
+        const dateCell = document.createElement("time");
+        const monthNumber = String(currentMonth + 1).padStart(2, "0");
+        const dayNumber = String(day).padStart(2, "0");
+        dateCell.dateTime = `${currentYear}-${monthNumber}-${dayNumber}`;
+        dateCell.textContent = String(day);
+
+        if (new Date(currentYear, currentMonth, day).getDay() === 0) {
+          dateCell.classList.add("is-sunday");
+        }
+
+        if (day === currentDate.getDate()) {
+          dateCell.setAttribute("aria-current", "date");
+        }
+
+        calendarDays.append(dateCell);
+      }
+
+      const dashboardWeekdays = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
+      const dashboardScheduleList = document.querySelector("#dashboard-schedule-list");
+      const dashboardDoctorsCount = document.querySelector("#dashboard-doctors-count");
+      const dashboardArticleList = document.querySelector("#dashboard-article-list");
+      const dashboardArticlesCount = document.querySelector("#dashboard-articles-count");
+      const dashboardReelsCount = document.querySelector("#dashboard-reels-count");
+      const dashboardReelList = document.querySelector("#dashboard-reel-list");
+      const dashboardPromosCount = document.querySelector("#dashboard-promos-count");
+      const dashboardPromoList = document.querySelector("#dashboard-promo-list");
+      async function renderDashboardSchedule() {
+        await window.rsiApi.ready;
+        const doctors = await window.rsiApi.getDoctors();
+        dashboardDoctorsCount.textContent = String(doctors.length);
+        const todayName = new Intl.DateTimeFormat("id-ID", { weekday: "long" }).format(currentDate);
+        const todayIndex = dashboardWeekdays.indexOf(todayName);
+        let visibleSessions = 0;
+        dashboardScheduleList.replaceChildren();
+
+        doctors.forEach((doctor) => {
+          const today = doctor.schedule.find((day) => day.day === dashboardWeekdays[todayIndex]);
+          if (!today || !Array.isArray(today.sessions)) return;
+
+          today.sessions.forEach((session) => {
+            const item = document.createElement("li");
+            item.className = "schedule-item";
+            const avatar = document.createElement("span");
+            avatar.className = "doctor-avatar";
+            avatar.setAttribute("aria-hidden", "true");
+            const name = doctor.name.trim();
+            avatar.textContent = doctor.photo
+              ? ""
+              : name.replace(/^dr\.\s*/i, "").charAt(0).toLocaleUpperCase("id") || "D";
+            if (doctor.photo) avatar.style.backgroundImage = `url("${doctor.photo}")`;
+
+            const details = document.createElement("div");
+            details.className = "doctor-details";
+            const doctorName = document.createElement("strong");
+            doctorName.textContent = name;
+            const metadata = document.createElement("p");
+            const time = document.createElement("time");
+            time.textContent = `${session.start.replace(":", ".")} – ${session.end.replace(":", ".")}`;
+            const specialty = document.createElement("span");
+            specialty.textContent = `Poli ${doctor.specialty}`;
+            metadata.append(time, specialty);
+            details.append(doctorName, metadata);
+
+            const status = document.createElement("span");
+            status.className = "schedule-status";
+            status.textContent = "Aktif";
+            item.append(avatar, details, status);
+            dashboardScheduleList.append(item);
+            visibleSessions += 1;
+          });
+        });
+
+        if (visibleSessions === 0) {
+          const emptyMessage = document.createElement("li");
+          emptyMessage.className = "schedule-empty";
+          emptyMessage.textContent = "Tidak ada jadwal dokter hari ini.";
+          dashboardScheduleList.append(emptyMessage);
+        }
+      }
+
+      async function renderDashboardArticles() {
+        let articles;
+        try {
+          await window.rsiApi.ready;
+          articles = await window.rsiApi.getArticles();
+          dashboardArticlesCount.textContent = String(articles.length);
+        } catch (error) {
+          console.error("Artikel Dashboard gagal dimuat dari database.", error);
+          dashboardArticlesCount.textContent = "—";
+          dashboardArticleList.replaceChildren();
+          const errorMessage = document.createElement("li");
+          errorMessage.className = "dashboard-article-empty";
+          errorMessage.textContent = error.message;
+          dashboardArticleList.append(errorMessage);
+          return;
+        }
+
+        dashboardArticleList.replaceChildren();
+        if (articles.length === 0) {
+          const emptyMessage = document.createElement("li");
+          emptyMessage.className = "dashboard-article-empty";
+          emptyMessage.textContent = "Belum ada artikel.";
+          dashboardArticleList.append(emptyMessage);
+          return;
+        }
+
+        articles.slice(0, 4).forEach((article) => {
+          const item = document.createElement("li");
+          item.className = "dashboard-article-item";
+          if (typeof article.cover === "string" && article.cover.startsWith("data:image/")) {
+            const cover = document.createElement("img");
+            cover.className = "dashboard-article-cover";
+            cover.src = article.cover;
+            cover.alt = "";
+            cover.loading = "lazy";
+            item.append(cover);
+          } else {
+            const coverPlaceholder = document.createElement("span");
+            coverPlaceholder.className = "dashboard-article-cover is-empty";
+            coverPlaceholder.setAttribute("aria-hidden", "true");
+            item.append(coverPlaceholder);
+          }
+
+          const details = document.createElement("div");
+          details.className = "dashboard-article-details";
+          const title = document.createElement("h3");
+          title.textContent = article.title;
+          const date = document.createElement("time");
+          date.dateTime = article.date;
+          const parsedDate = new Date(`${article.date}T00:00:00`);
+          date.textContent = Number.isNaN(parsedDate.getTime())
+            ? article.date
+            : new Intl.DateTimeFormat("id-ID", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              }).format(parsedDate);
+          const excerpt = document.createElement("p");
+          excerpt.textContent = article.body.length > 180
+            ? `${article.body.slice(0, 180)}...`
+            : article.body;
+          details.append(title, date, excerpt);
+          item.append(details);
+          dashboardArticleList.append(item);
+        });
+      }
+
+      async function renderDashboardReels() {
+        try {
+          await window.rsiApi.ready;
+          const reels = await window.rsiApi.getReels();
+          dashboardReelsCount.textContent = String(reels.length);
+          dashboardReelList.replaceChildren();
+          if (reels.length === 0) {
+            const emptyMessage = document.createElement("li");
+            emptyMessage.className = "dashboard-article-empty";
+            emptyMessage.textContent = "Belum ada reels.";
+            dashboardReelList.append(emptyMessage);
+            return;
+          }
+
+          reels.slice(0, 4).forEach((reel) => {
+            const item = document.createElement("li");
+            item.className = "dashboard-reel-item";
+            const video = document.createElement("video");
+            video.className = "dashboard-reel-video";
+            video.controls = true;
+            video.preload = "none";
+            video.src = window.rsiApi.mediaUrl(reel.videoPath);
+            video.setAttribute("aria-label", `Video reels: ${reel.title}`);
+            const title = document.createElement("h3");
+            title.textContent = reel.title;
+            item.append(video, title);
+            dashboardReelList.append(item);
+          });
+        } catch (error) {
+          console.error("Jumlah reels Dashboard gagal dimuat dari database.", error);
+          dashboardReelsCount.textContent = "—";
+          dashboardReelList.replaceChildren();
+          const errorMessage = document.createElement("li");
+          errorMessage.className = "dashboard-article-empty";
+          errorMessage.textContent = error.message;
+          dashboardReelList.append(errorMessage);
+        }
+      }
+
+      async function renderDashboardPromos() {
+        try {
+          await window.rsiApi.ready;
+          const promos = await window.rsiApi.getPromos();
+          dashboardPromosCount.textContent = String(promos.length);
+          dashboardPromoList.replaceChildren();
+          if (promos.length === 0) {
+            const emptyMessage = document.createElement("li");
+            emptyMessage.className = "dashboard-article-empty";
+            emptyMessage.textContent = "Belum ada promo.";
+            dashboardPromoList.append(emptyMessage);
+            return;
+          }
+
+          promos.slice(0, 4).forEach((promo) => {
+            const item = document.createElement("li");
+            item.className = "dashboard-promo-item";
+            const banner = document.createElement("img");
+            banner.className = "dashboard-promo-banner";
+            banner.src = window.rsiApi.mediaUrl(promo.bannerPath);
+            banner.alt = `Banner ${promo.title}`;
+            banner.loading = "lazy";
+            const details = document.createElement("div");
+            details.className = "dashboard-promo-details";
+            const title = document.createElement("h3");
+            title.textContent = promo.title;
+            const dates = document.createElement("p");
+            dates.textContent = `${promo.startDate} sampai ${promo.endDate}`;
+            const status = document.createElement("span");
+            status.className = `dashboard-promo-status${promo.isActive ? " is-active" : ""}`;
+            status.textContent = promo.isActive ? "Aktif" : "Tidak aktif";
+            details.append(title, dates, status);
+            item.append(banner, details);
+            dashboardPromoList.append(item);
+          });
+        } catch (error) {
+          console.error("Promo Dashboard gagal dimuat dari database.", error);
+          dashboardPromosCount.textContent = "—";
+          dashboardPromoList.replaceChildren();
+          const errorMessage = document.createElement("li");
+          errorMessage.className = "dashboard-article-empty";
+          errorMessage.textContent = error.message;
+          dashboardPromoList.append(errorMessage);
+        }
+      }
+
+      async function renderDashboard() {
+        try {
+          await renderDashboardSchedule();
+        } catch (error) {
+          console.error("Jadwal Dashboard gagal dimuat dari database.", error);
+          dashboardDoctorsCount.textContent = "—";
+          dashboardScheduleList.replaceChildren();
+          const errorMessage = document.createElement("li");
+          errorMessage.className = "schedule-empty";
+          errorMessage.textContent = error.message;
+          dashboardScheduleList.append(errorMessage);
+        }
+        await renderDashboardArticles();
+        await renderDashboardReels();
+        await renderDashboardPromos();
+      }
+
+      renderDashboard();
+      window.addEventListener("focus", () => {
+        renderDashboard();
+      });
+    </script>
+  </body>
+</html>

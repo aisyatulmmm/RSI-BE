@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Panel login admin Rumah Sakit Islam Gunungkidul" />
+    <title>RSI Gunungkidul | Panel Admin</title>
+    <link rel="icon" href="./logoRSI.png?v=4" type="image/png" sizes="512x512" />
+    <link rel="shortcut icon" href="./logoRSI.png?v=4" type="image/png" />
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+    <main class="login-page">
+      <section class="brand-panel" aria-labelledby="page-title">
+        <div class="brand-lockup" aria-label="RSI Gunungkidul">
+          <img src="./logo-rsi.jpeg" alt="RSI Gunungkidul" />
+        </div>
+
+        <h1 id="page-title">
+          Panel Admin
+          <br />
+          RSI Gunungkidul
+        </h1>
+      </section>
+
+      <section class="login-panel" aria-label="Login admin">
+        <form class="login-form" id="login-form">
+          <p class="login-intro">Masuk sebagai <strong>Admin</strong></p>
+
+          <div class="form-fields">
+            <label class="sr-only" for="username">Username</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              placeholder="Username"
+              required
+            />
+
+            <label class="sr-only" for="password">Password</label>
+            <div class="password-field">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Password"
+                required
+              />
+              <button
+                class="password-toggle"
+                id="password-toggle"
+                type="button"
+                aria-label="Tampilkan password"
+                aria-controls="password"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12c2.2-4.1 5.5-6.2 10-6.2s7.8 2.1 10 6.2c-2.2 4.1-5.5 6.2-10 6.2S4.2 16.1 2 12Z" />
+                  <circle class="eye-pupil" cx="12" cy="12" r="3" />
+                  <path class="eye-slash" d="m3 3 18 18" />
+                </svg>
+              </button>
+            </div>
+
+            <button type="submit">LOGIN</button>
+          </div>
+
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      const loginForm = document.querySelector("#login-form");
+      const formMessage = document.querySelector("#form-message");
+      const usernameInput = document.querySelector("#username");
+      const passwordInput = document.querySelector("#password");
+      const passwordToggle = document.querySelector("#password-toggle");
+
+      passwordToggle.addEventListener("click", () => {
+        const shouldShowPassword = passwordInput.type === "password";
+        passwordInput.type = shouldShowPassword ? "text" : "password";
+        passwordToggle.setAttribute("aria-pressed", String(shouldShowPassword));
+        passwordToggle.setAttribute(
+          "aria-label",
+          shouldShowPassword ? "Sembunyikan password" : "Tampilkan password",
+        );
+      });
+
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!loginForm.checkValidity()) {
+          loginForm.reportValidity();
+          return;
+        }
+
+        const submitButton = loginForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        try {
+          const response = await fetch("./api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({
+              username: usernameInput.value.trim(),
+              password: passwordInput.value,
+            }),
+          });
+          const result = await response.json();
+          if (!response.ok) {
+            formMessage.textContent = result.error || "Username atau password salah.";
+            return;
+          }
+
+          sessionStorage.setItem("rsi-admin-username", result.username);
+          window.location.href = "./dashboard.html";
+        } catch (error) {
+          console.error("Login verification failed.", error);
+          formMessage.textContent = "Login tidak dapat diproses. Silakan coba lagi.";
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
