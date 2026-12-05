@@ -9,6 +9,7 @@ import uuid
 import webbrowser
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
+from dotenv import load_dotenv
 from http.cookies import CookieError, SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -19,6 +20,7 @@ from pymysql.err import IntegrityError, MySQLError
 
 
 ROOT = Path(__file__).resolve().parent
+load_dotenv(ROOT / ".env")
 SCHEMA_PATH = ROOT / "db_backendRSIWeb.sql"
 DB_HOST = os.environ.get("RSI_DB_HOST", "127.0.0.1")
 DB_PORT = int(os.environ.get("RSI_DB_PORT", "3306"))

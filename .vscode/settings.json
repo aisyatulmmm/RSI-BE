@@ -1,3 +1,4 @@
 {
-  "python.analysis.excludeLibraryDiagnostics": true
+  "python.analysis.excludeLibraryDiagnostics": true,
+  "python.terminal.useEnvFile": true
 }
