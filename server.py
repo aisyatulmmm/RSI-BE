@@ -988,12 +988,19 @@ class APIHandler(SimpleHTTPRequestHandler):
             },
         )
 
+    def static_file_path(self, requested):
+        if requested.endswith(".html"):
+            return "/scripts/" + requested
+        if requested in {"logo-rsi.jpeg", "logoRSI.png"}:
+            return "/asset/" + requested
+        return "/" + requested
+
     def serve_static(self, path):
         requested = unquote(path.lstrip("/")) or "login.html"
         if requested not in STATIC_FILES:
             self.send_error(404, "File tidak ditemukan.")
             return
-        self.path = "/" + requested
+        self.path = self.static_file_path(requested)
         super().do_GET()
 
     def do_HEAD(self):
@@ -1018,7 +1025,7 @@ class APIHandler(SimpleHTTPRequestHandler):
             if user is None:
                 self.redirect_to_login()
                 return
-        self.path = "/" + requested
+        self.path = self.static_file_path(requested)
         super().do_HEAD()
 
 
